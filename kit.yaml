@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dam-agents/dam-starter-kits/main/kit.schema.json
+# OpenWiki on DAM: installs OpenWiki (CLI, skill, MCP server) into the agent,
+# adds a wiki-first rules file, then onboarding clones your repos, builds their
+# wikis and links them into one workspace for cross-repo questions.
+schemaVersion: v1
+id: openwiki
+name: OpenWiki
+description: >-
+  Answers architecture and cross-repository questions from generated OpenWiki
+  wikis, and checks them against the code. Installs OpenWiki, clones the
+  github.com repositories you name, builds a wiki for each, and links them into
+  one workspace so a question can span several repositories.
+tagline: Wiki-first answers across several repositories.
+category: knowledge
+icon: book
+harnesses: [bob]
+docsUrl: https://github.com/langchain-ai/openwiki
+# `self` is this repository, at the commit the kit was resolved at.
+seed:
+  self: true
+install:
+  command: bash bootstrap.sh
+# Onboarding is the interactive part: repository URLs, wiki generation, linking.
+onboarding:
+  prompt: >-
+    Read ~/.openwiki-kit/ONBOARDING.md and follow it to the end. It asks which
+    github.com repositories to use, builds their wikis, and links them into one
+    workspace.
+connections:
+  - accepts: [github]
+    note: >-
+      Only needed to clone private repositories. Public github.com repositories
+      clone without it.
+egressPreset: trusted
+egressRules:
+  - host: github.com
+  - host: registry.npmjs.org
