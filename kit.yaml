@@ -14,7 +14,7 @@ tagline: Wiki-first answers across several repositories.
 category: knowledge
 icon: book
 harnesses: [bob]
-docsUrl: https://github.com/langchain-ai/openwiki
+docsUrl: https://github.com/Kaniishka12/openwiki-starter-kit
 # `self` is this repository, at the commit the kit was resolved at.
 seed:
   self: true
