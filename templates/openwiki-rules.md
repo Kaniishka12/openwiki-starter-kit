@@ -13,6 +13,10 @@ OpenWiki wikis before anything else.
 
 Tool rules:
 - These are MCP tools. Never run `openwiki_search` or `openwiki_read` in a shell.
+- If `mcp__openwiki__openwiki_search` or `mcp__openwiki__openwiki_read` are not
+  in your direct tool list, load them with `bob_tool_search` (queries
+  `["openwiki search", "openwiki read"]`), `bob_tool_describe`, and invoke them
+  with `bob_tool_call`.
 - `openwiki_read` needs `root`, `page`, the result's `wiki` id, and at least one
   entry in `sections`: the anchor after `#` in a search result's `ref`. An empty
   `sections` array is an error.
