@@ -35,8 +35,10 @@ if ! npm ls -g --prefix "$PREFIX" --depth=0 2>/dev/null | grep -q "openwiki@$OPE
 fi
 export PATH="$PREFIX/bin:$PATH"
 
-# 2. Skill + MCP entry for Bob (non-interactive)
-openwiki integrations install bob --force
+# 2. Skill + MCP entry for Bob (non-interactive, idempotent on re-run)
+if [ ! -f "$HOME/.bob/settings/mcp.json" ] || ! grep -q '"openwiki"' "$HOME/.bob/settings/mcp.json"; then
+  openwiki integrations install bob --force
+fi
 
 # 3. The MCP entry says `openwiki`; make it an absolute path so it works even
 #    when $HOME/.local/bin is not on the agent's PATH.
