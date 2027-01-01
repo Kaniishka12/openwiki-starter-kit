@@ -16,12 +16,16 @@ Tool rules:
 - ALWAYS use `mcp__openwiki__openwiki_search` and `mcp__openwiki__openwiki_read`
   directly when available. Do NOT call `use_skill("openwiki")` just to search or
   read wikis (the skill is only for generating/updating wikis).
-- If any `mcp__openwiki__*` tool (for example `openwiki_begin`,
-  `openwiki_submit_plan`, `openwiki_next_page`, `openwiki_submit_page`,
-  `openwiki_finish`, `openwiki_search`, or `openwiki_read`) is missing from
-  your tool list (such as in scheduled runs), invoke it through the kit helper:
+- If any `mcp__openwiki__*` tool is missing from your tool list (such as in
+  scheduled runs), invoke it through the kit helper:
   `node ~/.openwiki-kit/openwiki-mcp-call.mjs <tool_name> '<json_args>'`
-  (where `<tool_name>` is the unprefixed name, e.g. `openwiki_begin`).
+  Exact schemas for lifecycle tools (do not guess extra keys):
+  - `openwiki_begin`: `{"root":"<abs-git-root>","mode":"init"|"update"}`
+  - `openwiki_submit_plan`: `{"runId":"<uuid>","pages":[{"path":"/openwiki/...md","title":"...","purpose":"..."}]}`
+  - `openwiki_next_page`: `{"runId":"<uuid>"}`
+  - `openwiki_inspect_page_claims`: `{"runId":"<uuid>","jobId":"<uuid>"}`
+  - `openwiki_submit_page`: `{"runId":"<uuid>","jobId":"<uuid>","confirmedClaimIds":[...],"claims":[...],"retractedClaimIds":[...]}` (write the Markdown file on disk first; `openwiki_submit_page` takes no `content`/`markdown` field)
+  - `openwiki_finish`: `{"runId":"<uuid>"}`
 - NEVER read `openwiki/*.md` files directly with file-reading or grep tools when
   answering questions.
 - `openwiki_read` needs `root`, `page`, the result's `wiki` id, and at least one
