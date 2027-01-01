@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 echo "==> 1. Checking required starter kit files..."
-for f in kit.yaml bootstrap.sh ONBOARDING.md README.md VERSION CHANGELOG.md LICENSE scripts/link-workspace.mjs templates/openwiki-rules.md; do
+for f in kit.yaml bootstrap.sh ONBOARDING.md README.md VERSION CHANGELOG.md LICENSE scripts/link-workspace.mjs scripts/openwiki-mcp-call.mjs templates/openwiki-rules.md; do
   if [[ ! -f "$HERE/$f" ]]; then
     echo "FAIL: Missing required file: $f" >&2
     exit 1
@@ -21,7 +21,8 @@ echo "  ✓ bootstrap.sh is executable"
 
 echo "==> 3. Validating JavaScript files syntax..."
 node --check "$HERE/scripts/link-workspace.mjs"
-echo "  ✓ link-workspace.mjs syntax is valid"
+node --check "$HERE/scripts/openwiki-mcp-call.mjs"
+echo "  ✓ JavaScript syntax is valid"
 
 echo "==> 4. Validating kit.yaml against DAM starter kit schema..."
 python3 -c "

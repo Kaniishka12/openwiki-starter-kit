@@ -52,6 +52,7 @@ OPENWIKI_BIN="$PREFIX/bin/openwiki" MCP_JSON="$MCP_JSON" node -e '
 # 4. Helper scripts and rules
 mkdir -p "$KIT_HOME" "$HOME/.bob/rules"
 cp "$HERE/scripts/link-workspace.mjs" "$KIT_HOME/link-workspace.mjs"
+cp "$HERE/scripts/openwiki-mcp-call.mjs" "$KIT_HOME/openwiki-mcp-call.mjs"
 cp "$HERE/ONBOARDING.md" "$KIT_HOME/ONBOARDING.md"
 cp "$HERE/templates/openwiki-rules.md" "$HOME/.bob/rules/openwiki.md"
 chmod 644 "$HOME/.bob/rules/openwiki.md"
